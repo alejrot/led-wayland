@@ -7,7 +7,7 @@ echo "It assumes Systemd's service is enabled"
 sudo systemctl stop keyboard_leds
 
 # copy repository to 'opt' system directory
-echo "Copying repository to /opt folder"
+echo "Copying repository to '/opt' folder"
 # cd ..
 # sudo cp -r led-wayland/ /opt
 if [ -d /opt/led-wayland ]
@@ -32,12 +32,12 @@ sudo chmod +x /opt/led-wayland/erasing_old.sh
 # Systemd service - initializes routine after boot
 sudo cp /opt/led-wayland/keyboard_leds.service /etc/systemd/system/keyboard_leds.service
 
-# enable permissions to users for switch execution  
-echo "ALL ALL=(ALL)  NOPASSWD: /opt/led-wayland/switching.sh"  > /etc/sudoers.d/leds_wayland 
-echo "ALL ALL=(ALL)  NOPASSWD: /opt/led-wayland/keyboard_leds.sh"  > /etc/sudoers.d/led_wayland 
+# enable permissions to users for switch execution
+echo "ALL ALL=(ALL)  NOPASSWD: /opt/led-wayland/switching.sh"  > /etc/sudoers.d/leds_wayland
+echo "ALL ALL=(ALL)  NOPASSWD: /opt/led-wayland/keyboard_leds.sh"  > /etc/sudoers.d/led_wayland
 
 
-# enables auto-init 
+# enables auto-init
 sudo systemctl enable keyboard_leds
 sudo systemctl daemon-reload
 sudo systemctl start keyboard_leds
@@ -46,5 +46,5 @@ sudo systemctl start keyboard_leds
 echo "Done!"
 echo ""
 echo "Now the LEDs should turn on automatically"
-echo "To turn off LEDs or turn on again execute:"   
+echo "To turn off LEDs or turn on again execute:"
 echo "sudo /opt/led-wayland/switching.sh"
