@@ -6,8 +6,13 @@ echo "Uninstalling LED's routines and services..."
 # stops services and routines
 sudo systemctl stop keyboard_leds
 pid=`pgrep keyboard_leds`
-kill -SIGKILL  $pid
 
+if [ -z $pid  ]; then
+    echo "LEDs proccess is not running already"
+else
+    echo "LEDs proccess ID: $pid - turning off"
+    kill -SIGKILL  $pid
+fi
 
 # removing Systemd service
 if [ -f /etc/systemd/system/keyboard_leds.service ]
@@ -15,7 +20,6 @@ then
     sudo rm /etc/systemd/system/keyboard_leds.service
     echo "Systemd service removed"
 fi
-
 
 # removing user permissions
 if [ -f /etc/sudoers.d/leds_wayland ]
@@ -28,9 +32,11 @@ fi
 sudo systemctl daemon-reload
 
 # removing all routines
-sudo rm -r /opt/led-wayland/
+if [ -f /opt/led-wayland/ ]
+then
+    sudo rm -r /opt/led-wayland/
+fi
+
 echo ""
-
-
 echo "Done!"
 echo "LEDs routines uninstalled"

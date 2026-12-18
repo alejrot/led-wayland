@@ -18,19 +18,19 @@ else
     mkdir /opt/led-wayland
 fi
 
-sudo cp * /opt/led-wayland
+sudo cp -r src/* /opt/led-wayland
 echo "Repository copied"
 
+
+# uninstall old version if exists
+sudo chmod +x ./erasing_old.sh ||./erasing_old.sh
 # periodic task - pushes LED's status (to ON by default)
 sudo chmod +x /opt/led-wayland/keyboard_leds.sh
 # trigger task - sends signal to LED's manager
 sudo chmod +x /opt/led-wayland/switching.sh
-# uninstall old version if exists
-sudo chmod +x /opt/led-wayland/erasing_old.sh
-/opt/led-wayland/erasing_old.sh
 
 # Systemd service - initializes routine after boot
-sudo cp /opt/led-wayland/keyboard_leds.service /etc/systemd/system/keyboard_leds.service
+sudo cp systemd/keyboard_leds.service /etc/systemd/system/keyboard_leds.service
 
 # enable permissions to users for switch execution
 echo "ALL ALL=(ALL)  NOPASSWD: /opt/led-wayland/switching.sh"  > /etc/sudoers.d/leds_wayland
