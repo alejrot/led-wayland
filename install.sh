@@ -40,6 +40,17 @@ sudo cp systemd/unlock_leds.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl start unlock_leds
 
+## human users - have it's own folder in '/home'
+list=`ls /home`
+for user in ${list[*]}
+    do
+        # only folders are accepted
+        if [ -d /home/$user ];then
+            echo "User '$user' found"
+            sudo cp systemd/write_leds.service  /home/$user/.config/systemd/user/write_leds.service
+            sudo chown -R $user /home/$user/.config/systemd/user/write_leds.service
+        fi
+    done
 
 echo "Done!"
 echo ""
