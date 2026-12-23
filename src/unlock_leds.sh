@@ -1,17 +1,5 @@
 #! /bin/bash
 
-trap sigusr1_handler SIGUSR1
-
-function sigusr1_handler() {
-    if [ $leds_value -eq 1 ]
-    then
-        leds_value=0
-    else
-        leds_value=1
-    fi
-    echo "\nSIGUSR1 received - LEDs value: $leds_value"
-}
-
 
 led_folder="/sys/class/leds/"
 cd $led_folder
@@ -20,7 +8,7 @@ delay=$1
 content=`ls`
 pattern="input"
 key="scrolllock"
-leds_value=1
+# leds_value=1
 
 
 while :
@@ -38,7 +26,8 @@ do
             # if LED exists then it's value is updated
             if test -f $led_path
             then
-                sudo echo $leds_value >> $led_path
+                sudo chmod 666 $led_path
+                # sudo echo $leds_value >> $led_path
             fi
 
         fi

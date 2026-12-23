@@ -1,6 +1,8 @@
 #!/bin/bash
 
-pid=`pgrep keyboard_leds`
+## This routine orders to change the LEDs state using a signal
+
+pid=`pgrep write_leds`
 
 echo "Keyboard LEDs are switching!"
 echo "Process ID: $pid"
