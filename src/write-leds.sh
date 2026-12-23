@@ -4,12 +4,23 @@
 
 trap sigusr1_handler SIGUSR1
 
+notification_id="$(notify-send -u low -p  -u low -t 1000 \
+    -a "Led Wayland" -i input-keyboard-symbolic \
+    "Lights routine is runing" \
+    )"
+
 function sigusr1_handler() {
     if [ $leds_value -eq 1 ]
     then
         leds_value=0
+        notify-send -r $notification_id  -u low -t 1000 \
+            -a "Led Wayland" -i input-keyboard-symbolic \
+            "Keyboard lights turned OFF"
     else
         leds_value=1
+        notify-send -r $notification_id  -u low -t 1000 \
+            -a "Led Wayland" -i input-keyboard-symbolic \
+            "Keyboard lights turned ON"
     fi
     echo "\nSIGUSR1 received - LEDs value: $leds_value"
 }
