@@ -32,11 +32,11 @@ fi
 sudo systemctl daemon-reload
 
 # removing all routines
-if [ -f /opt/led-wayland/ ]
+if [ -d /opt/led-wayland/ ]
 then
     sudo rm -r /opt/led-wayland/
+    echo "Control LEDs routines uninstalled"
 fi
 
 echo ""
 echo "Done!"
-echo "LEDs routines uninstalled"

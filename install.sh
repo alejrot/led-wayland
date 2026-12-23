@@ -19,32 +19,30 @@ else
 fi
 
 sudo cp -r src/* /opt/led-wayland
-echo "Repository copied"
+echo "Repository routines copied"
 
 
 # uninstall old version if exists
 sudo chmod +x ./erasing_old.sh ||./erasing_old.sh
-# periodic task - pushes LED's status (to ON by default)
-sudo chmod +x /opt/led-wayland/keyboard_leds.sh
-# trigger task - sends signal to LED's manager
-sudo chmod +x /opt/led-wayland/switching.sh
 
-# Systemd service - initializes routine after boot
-sudo cp systemd/keyboard_leds.service /etc/systemd/system/keyboard_leds.service
+## PERIODIC TASKS
+# super user - unlocks LED's write permission to everyone
+sudo chmod +x /opt/led-wayland/write_leds.sh
+# users - pushes LED's status (to ON by default)
+sudo chmod 666 /opt/led-wayland/write_leds.sh
+# users - sends signal to LED's manager
+sudo chmod 666 /opt/led-wayland/switch.sh
 
-# enable permissions to users for switch execution
-echo "ALL ALL=(ALL)  NOPASSWD: /opt/led-wayland/switching.sh"  > /etc/sudoers.d/leds_wayland
-echo "ALL ALL=(ALL)  NOPASSWD: /opt/led-wayland/keyboard_leds.sh"  > /etc/sudoers.d/led_wayland
-
-
+# Systemd services
+# super user
+sudo cp systemd/unlock_leds.service /etc/systemd/system/
 # enables auto-init
-sudo systemctl enable keyboard_leds
 sudo systemctl daemon-reload
-sudo systemctl start keyboard_leds
+sudo systemctl start unlock_leds
 
 
 echo "Done!"
 echo ""
-echo "Now the LEDs should turn on automatically"
-echo "To turn off LEDs or turn on again execute:"
-echo "sudo /opt/led-wayland/switching.sh"
+# echo "Now the LEDs should turn on automatically"
+# echo "To turn off LEDs or turn on again execute:"
+# echo "sudo /opt/led-wayland/switching.sh"
