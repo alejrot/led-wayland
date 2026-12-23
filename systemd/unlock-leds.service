@@ -3,7 +3,7 @@ Description=Enabling write permissions on LEDs on Wayland - periodic task.
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/nice -n 18 /opt/led-wayland/unlock_leds.sh  3
+ExecStart=/usr/bin/nice -n 18 /opt/led-wayland/unlock-leds.sh  3
 
 [Install]
 WantedBy=multi-user.target

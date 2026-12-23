@@ -3,7 +3,7 @@ Description=Turn LEDs on or off on Wayland - periodic task.
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/nice -n 19 /opt/led-wayland/write_leds.sh  0.1
+ExecStart=/usr/bin/nice -n 19 /opt/led-wayland/write-leds.sh  0.1
 
 [Install]
 WantedBy=default.target

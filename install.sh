@@ -3,8 +3,8 @@
 echo "Installing LEDs control for Wayland"
 
 # stops task if they're already working
-echo "It assumes Systemd's service is enabled"
-sudo systemctl stop keyboard_leds
+# echo "It assumes Systemd's service is enabled"
+#sudo systemctl stop keyboard_leds
 
 # copy repository to 'opt' system directory
 echo "Copying repository to '/opt' folder"
@@ -26,19 +26,18 @@ echo "Repository routines copied"
 sudo chmod +x ./erasing_old.sh ||./erasing_old.sh
 
 ## PERIODIC TASKS
-# super user - unlocks LED's write permission to everyone
-sudo chmod +x /opt/led-wayland/write_leds.sh
-# users - pushes LED's status (to ON by default)
-sudo chmod 666 /opt/led-wayland/write_leds.sh
-# users - sends signal to LED's manager
-sudo chmod 666 /opt/led-wayland/switch.sh
+# super user - must change LEDs permissions
+sudo chmod +x /opt/led-wayland/unlock-leds.sh
+# users - should be able to read and execute routines
+sudo chmod 555 /opt/led-wayland/write-leds.sh
+sudo chmod 555 /opt/led-wayland/switching.sh
 
 # Systemd services
 # super user
-sudo cp systemd/unlock_leds.service /etc/systemd/system/
+sudo cp systemd/unlock-leds.service /etc/systemd/system/
 # enables auto-init
 sudo systemctl daemon-reload
-sudo systemctl start unlock_leds
+sudo systemctl start unlock-leds
 
 ## human users - have it's own folder in '/home'
 list=`ls /home`
@@ -47,13 +46,13 @@ for user in ${list[*]}
         # only folders are accepted
         if [ -d /home/$user ];then
             echo "User '$user' found"
-            sudo cp systemd/write_leds.service  /home/$user/.config/systemd/user/write_leds.service
-            sudo chown -R $user /home/$user/.config/systemd/user/write_leds.service
+            sudo cp systemd/write-leds.service  /home/$user/.config/systemd/user/write-leds.service
+            sudo chown -R $user /home/$user/.config/systemd/user/write-leds.service
         fi
     done
 
 echo "Done!"
-echo ""
+#echo ""
 # echo "Now the LEDs should turn on automatically"
 # echo "To turn off LEDs or turn on again execute:"
 # echo "sudo /opt/led-wayland/switching.sh"
