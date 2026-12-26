@@ -45,14 +45,13 @@ for user in ${list[*]}
     do
         # only folders are accepted
         if [ -d /home/$user ];then
-            echo "User '$user' found"
+            echo "User '$user' found -> creating 'write-leds' service"
             sudo cp systemd/write-leds.service  /home/$user/.config/systemd/user/write-leds.service
             sudo chown -R $user /home/$user/.config/systemd/user/write-leds.service
         fi
     done
 
-echo "Done!"
-#echo ""
-# echo "Now the LEDs should turn on automatically"
-# echo "To turn off LEDs or turn on again execute:"
-# echo "sudo /opt/led-wayland/switching.sh"
+echo "Done! 'led-wayland' is installed"
+echo "Now the LEDs should turn on automatically"
+echo "To turn off LEDs (or turn on again) execute:"
+echo "/opt/led-wayland/switching.sh"
