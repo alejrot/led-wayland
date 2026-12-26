@@ -23,7 +23,7 @@ echo "Repository routines copied"
 
 
 # uninstall old version if exists
-sudo chmod +x ./erasing_old.sh ||./erasing_old.sh
+#sudo chmod +x ./erasing_old.sh ||./erasing_old.sh
 
 ## PERIODIC TASKS
 # super user - must change LEDs permissions
@@ -37,6 +37,7 @@ sudo chmod 555 /opt/led-wayland/switching.sh
 sudo cp systemd/unlock-leds.service /etc/systemd/system/
 # enables auto-init
 sudo systemctl daemon-reload
+sudo systemctl enable unlock-leds
 sudo systemctl start unlock-leds
 
 ## human users - have it's own folder in '/home'
