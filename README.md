@@ -2,9 +2,7 @@
 # Backlight Keyboard LEDs - with Wayland and Systemd 
 
 
-This service searchs the keyboard backlight Leds 
-from their Wayland folder and forces them
-to turn on periodically.
+This service searchs the keyboard backlight Leds from their Wayland folder and forces them to turn on periodically.
 
 [Spanish version - LEEME.md](LEEME.md)
 
@@ -23,8 +21,7 @@ or simply download the repository as .zip file and extract it.
 ## How to Install
 
 
-Copy and paste these commands in terminal
-inside the folders project:
+Copy and paste these commands in terminal inside the folders project:
 
 ```bash
 sudo chmod +x install.sh
@@ -36,17 +33,16 @@ sudo ./install.sh
 To turn on or turn off LEDS execute:
 
 ```bash 
-sudo /opt/led-wayland/switching.sh  
+/opt/led-wayland/switching.sh  
 ```
 
-It doesn't require `sudo` password.
-This command can be added to keyboard shortcuts for better use.
+It doesn't require super user privileges (from v2.0.0 and upper).
+This command can be added to keyboard shortcuts for a better use.
 
 
 ## How to Uninstall
 
-Execute this line codes in Bash to erase
-system folder and config files:
+Execute this line codes in Bash to erase the program completely:
 
 ```bash
 sudo chmod +x uninstall.sh 

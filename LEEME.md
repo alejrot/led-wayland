@@ -21,30 +21,28 @@ o simplemente descarga el repositorio como archivo .zip y extráelo.
 
 ## Cómo Instalar
 
-Copia y pega los comandos en una terminal
-dentro de la carpeta del proyecto:
+Copia y pega los comandos en una terminal dentro de la carpeta del proyecto:
 
 ```bash
 sudo chmod +x install.sh
 sudo ./install.sh
 ```
 
-
 ## Conmutar LEDs
 
 Para encender o apagar los LEDs ejecutar:
 
 ```bash 
-sudo /opt/led-wayland/switching.sh  
+/opt/led-wayland/switching.sh  
 ```
 
-No se requieren permisos de `sudo` para esto.
+No se requieren permisos de superusuario (desde la versión 2.0.0 o superior).
 Este comando puede agregarse a los atajos del teclado para mejor uso.
 
 
 ## Cómo Desinstalar
 
-Ejecuta estas lineas en Bash para borrar todos los *scripts* del sistema:
+Ejecuta estas lineas de código en Bash para borrar el programa por completo:
 
 ```bash
 sudo chmod +x uninstall.sh 
