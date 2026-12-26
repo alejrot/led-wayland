@@ -4,19 +4,6 @@
 echo "Uninstalling LED's routines and services..."
 
 # stops services and routines
-#
-#
-# sudo systemctl stop keyboard_leds
-# pid=`pgrep keyboard_leds`
-
-# if [ -z $pid  ]; then
-#     echo "LEDs proccess is not running already"
-# else
-#     echo "LEDs proccess ID: $pid - turning off"
-#     kill -SIGKILL  $pid
-# fi
-
-# stops services and routines
 # old service: 'keyboard_leds'
 status=$(sudo systemctl is-active keyboard_leds)
 if [ $status = "active" ]; then
@@ -41,6 +28,13 @@ if [ $enabled = "is-enabled" ]; then
     sudo systemctl disable unlock-leds
 fi
 
+# removing very old routine: 'keyboard_switch.sh' (if still exists)
+if [ -f /usr/local/bin/keyboard_switch.sh ]
+then
+    echo "Old file detected: /usr/local/bin/keyboard_switch.sh"
+    echo "erasing file"
+    sudo rm /usr/local/bin/keyboard_switch.sh
+fi
 
 # removing Systemd service files
 if [ -f /etc/systemd/system/keyboard_leds.service ]
