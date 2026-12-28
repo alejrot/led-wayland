@@ -5,7 +5,6 @@ led_folder="/sys/class/leds/"
 cd $led_folder
 
 delay=$1
-content=`ls`
 pattern="input"
 key="scrolllock"
 # leds_value=1
@@ -14,6 +13,7 @@ key="scrolllock"
 while :
 do
     # every inner folder is tested
+    content=$(ls)
     for inner_folder in ${content[*]}
     do
         # folders as '/sys/class/leds/input3::scrolllock' are searched
