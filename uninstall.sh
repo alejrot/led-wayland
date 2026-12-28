@@ -72,7 +72,9 @@ for user in ${list[*]}
         # only folders are accepted
         if [ -d /home/$user ];then
             echo "User '$user' found -> erasing 'write-leds' service"
-            sudo rm /home/$user/.config/systemd/user/write-leds.service
+            if [ -f /home/$user/.config/systemd/user/write-leds.service ];then
+                sudo rm /home/$user/.config/systemd/user/write-leds.service
+            fi
         fi
     done
 
