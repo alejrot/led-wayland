@@ -6,7 +6,7 @@ state_changes=1
 
 notification_id="$(notify-send -p  -u low  -u low -t 1000 \
     -a "Led Wayland" -i input-keyboard-symbolic \
-    "Lights routine is runing" \
+    "Keyboard lights routine is running" \
     )"
 
 function sigusr1_handler() {
