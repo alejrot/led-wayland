@@ -42,32 +42,41 @@ key="scrolllock"
 leds_value=1
 
 
+
 while :
 do
 
-    # only when a signal is received the LEDs writing is made
-    if [ $state_changes -eq 1 ]
-    then
-        # every inner folder is tested
-        content=$(ls)
-        for inner_led in ${content[*]}
-        do
-            # folders as '/sys/class/leds/input3::scrolllock' are searched
-            right_name=`echo $inner_led | grep $name_pattern | wc -l`
-            right_key=`echo $inner_led | grep $key | wc -l`
-            if [ $right_name -ge 1 -a $right_key -ge 1 ]
-            then
-                # composing LED path
-                led_path="$led_folder$inner_led/brightness"
-                # if LED exists and it's writable then it's value is updated
-                if [ -f $led_path ] && [ -w $led_path ];then
-                    echo $leds_value >> $led_path
-                fi
+    # every inner folder is tested
+    content=$(ls)
+    for inner_led in ${content[*]}
+    do
+        # folders as '/sys/class/leds/input3::scrolllock' are searched
+        right_name=`echo $inner_led | grep $name_pattern | wc -l`
+        right_key=`echo $inner_led | grep $key | wc -l`
+        if [ $right_name -ge 1 -a $right_key -ge 1 ]
+        then
+            # every detected LED is searched in the old list
+            founded_prev=`echo $old_detected_leds | grep $inner_led | wc -l`
+            # new elements are missing in old list
+            if [ $founded_prev -eq 0 ];then
+                echo "New LED found: $inner_led"
+                state_changes=1
+                # wait required - write unlocking must occur first
+                sleep 1.0
             fi
-        done
-        # this flag avoids repetitive writes
-        state_changes=0
-    fi
+            # composing LED path
+            led_path="$led_folder$inner_led/brightness"
+            # if LED exists and it's writable then it's value is updated
+            if [ -f $led_path ] && [ -w $led_path ]  && [ $state_changes -eq 1 ];then
+                # only when a signal is received the LEDs writing is made
+                echo $leds_value >> $led_path
+            fi
+        fi
+    done
+    # this flag avoids repetitive writes
+    state_changes=0
     # delay between updates
     sleep $delay;
+    # this old list helps to detect new devices connected
+    old_detected_leds=$content
 done
